@@ -17,7 +17,7 @@ MUTED = "#c4b5fd"
 STAR = "#ede9fe"
 PLANET = "#3b1d68"
 PLANET_RING = "#a78bfa"
-PROFILE_IMAGE = "profile.jpg"
+PROFILE_IMAGE = "/profile.jpg"
 
 def app_icon(name, fallback="WORK"):
     return getattr(Icons, name, getattr(Icons, fallback))
@@ -117,6 +117,9 @@ def commit_history_card(screenshots):
         bgcolor=PANEL_ALT,
     )
 
+def certificate_viewer_url(pdf_path, title):
+    return f"/certificate-viewer.html?file=/{quote(pdf_path)}&title={quote(title)}"
+
 def video_insert_card(title, body, player_path, on_open):
     return ft.Card(
         content=ft.Container(
@@ -141,7 +144,7 @@ def video_insert_card(title, body, player_path, on_open):
                                     icon=app_icon("PLAY_ARROW", "PLAY_CIRCLE"),
                                     bgcolor=PURPLE,
                                     color=TEXT,
-                                    on_click=lambda e: on_open(player_path),
+                                    url=f"/{player_path}",
                                 ),
                             ],
                             spacing=8,
@@ -178,7 +181,7 @@ def certificate_card(title, pdf_path=None, on_open=None):
                 icon=app_icon("PICTURE_AS_PDF", "ARTICLE"),
                 bgcolor=PURPLE,
                 color=TEXT,
-                on_click=lambda e: on_open(pdf_path, title) if on_open else None,
+                url=certificate_viewer_url(pdf_path, title),
             )
         )
     else:
@@ -635,32 +638,32 @@ def main(page: ft.Page):
             (
                 "Worker Features Documentation",
                 "GitHub evidence showing the WORKER_FEATURES.md documentation update for MineShield worker functionality.",
-                "screenshots/worker-features-doc.png",
+                "/screenshots/worker-features-doc.png",
             ),
             (
                 "Worker Demo Script",
                 "GitHub evidence showing the WORKER_DEMO_SCRIPT.md file prepared for my five-minute Worker role presentation.",
-                "screenshots/worker-demo-script.png",
+                "/screenshots/worker-demo-script.png",
             ),
             (
                 "Help Support Screen",
                 "GitHub evidence showing HelpSupportScreen.js in the worker screens folder.",
-                "screenshots/help-support-screen.png",
+                "/screenshots/help-support-screen.png",
             ),
             (
                 "Reports Screen",
                 "GitHub evidence showing MyReportsScreen.js, the worker reports screen implementation.",
-                "screenshots/my-reports-screen.png",
+                "/screenshots/my-reports-screen.png",
             ),
             (
                 "Safety Tips Screen",
                 "GitHub evidence showing SafetyTipsScreen.js, the worker safety tips screen implementation.",
-                "screenshots/safety-tips-screen.png",
+                "/screenshots/safety-tips-screen.png",
             ),
             (
                 "Worker Dashboard Screen",
                 "GitHub evidence showing WorkerDashboardScreen.js, the main worker dashboard implementation.",
-                "screenshots/worker-dashboard-screen.png",
+                "/screenshots/worker-dashboard-screen.png",
             ),
         ]
         evidence = [
