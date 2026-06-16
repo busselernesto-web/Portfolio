@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MATLAB Certificate</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #08060d;
+        --panel: #151021;
+        --text: #f5f3ff;
+        --muted: #c4b5fd;
+        --purple: #8b5cf6;
+        --border: #312047;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
+        padding: 24px;
+      }
+
+      main {
+        width: min(1200px, 100%);
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(26px, 4vw, 40px);
+      }
+
+      p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .viewer {
+        width: 100%;
+        height: min(76vh, 900px);
+        min-height: 520px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #111;
+        display: block;
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      a {
+        color: var(--text);
+        display: inline-block;
+        text-decoration: none;
+        background: var(--purple);
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 id="title">MATLAB Certificate</h1>
+      <p>Certificate preview from the portfolio website.</p>
+      <div class="viewer">
+        <iframe id="certificate" title="MATLAB certificate"></iframe>
+      </div>
+      <div class="actions">
+        <a href="/">Back to Portfolio</a>
+        <a id="direct" href="/certificates/matlab-onramp.pdf">Open PDF File</a>
+      </div>
+    </main>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const file = params.get("file") || "/certificates/matlab-onramp.pdf";
+      const title = params.get("title") || "MATLAB Certificate";
+
+      document.title = title;
+      document.getElementById("title").textContent = title;
+      document.getElementById("certificate").src = file;
+      document.getElementById("direct").href = file;
+    </script>
+  </body>
+</html>
